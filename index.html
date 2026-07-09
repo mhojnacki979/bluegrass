@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Bluegrass Open — Results & Live Scoring</title>
+<meta name="description" content="2026 Bluegrass Open — official combined results and live scoring, powered by Eyes On Score.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22%3E%3Ctext%20y=%22.9em%22%20font-size=%2290%22%3E%F0%9F%8F%B9%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --panel:#12201d; --panel-2:#0e1a17; --line:#223530;
+    --text:#e9f1ee; --muted:#8ba69d; --muted-2:#5c7168;
+    --gold:#3cb79f; --gold-soft:rgba(60,183,159,.13); --gold-line:rgba(60,183,159,.38);
+    --m1:#f5c451; --m2:#c8d0dc; --m3:#cd8f5a; --shell:#0a1311;
+    --radius:14px; --fs-display:clamp(28px,5vw,54px);
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: light){:root{
+    --panel:#fff; --panel-2:#f2f6f1; --line:#d8e3da; --text:#132019; --muted:#5c6f66; --muted-2:#93a49b;
+    --gold:#16776a; --gold-soft:rgba(22,119,106,.10); --gold-line:rgba(22,119,106,.30);
+    --m1:#c99a14; --m2:#8f98a6; --m3:#a4703f; --shell:#eaf0ea;}}
+  :root[data-theme="dark"]{--panel:#12201d;--panel-2:#0e1a17;--line:#223530;--text:#e9f1ee;--muted:#8ba69d;--muted-2:#5c7168;--gold:#3cb79f;--gold-soft:rgba(60,183,159,.13);--gold-line:rgba(60,183,159,.38);--m1:#f5c451;--m2:#c8d0dc;--m3:#cd8f5a;--shell:#0a1311;}
+  :root[data-theme="light"]{--panel:#fff;--panel-2:#f2f6f1;--line:#d8e3da;--text:#132019;--muted:#5c6f66;--muted-2:#93a49b;--gold:#16776a;--gold-soft:rgba(22,119,106,.10);--gold-line:rgba(22,119,106,.30);--m1:#c99a14;--m2:#8f98a6;--m3:#a4703f;--shell:#eaf0ea;}
+
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--shell);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .tnum{font-variant-numeric:tabular-nums}.mono{font-family:var(--mono)}.muted{color:var(--muted)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,28px)}
+  .hide{display:none!important}
+
+  header.hero{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 85% -20%,var(--gold-soft),transparent 55%),linear-gradient(180deg,var(--panel-2),var(--shell));border-bottom:1px solid var(--line)}
+  .hero-inner{padding:clamp(30px,5vw,52px) 0 0}
+  .eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+  .eyebrow .rule{height:1px;width:32px;background:var(--gold);opacity:.7}
+  h1.title{margin:0;font-size:var(--fs-display);line-height:1.03;letter-spacing:-.02em;font-weight:800}
+  h1.title .yr{color:var(--gold);font-style:italic}
+  .sub{margin:10px 0 0;color:var(--muted);font-size:15px;max-width:56ch}
+  .tabs{display:flex;gap:4px;margin-top:22px}
+  .tab{appearance:none;border:1px solid var(--line);border-bottom:none;background:var(--panel-2);color:var(--muted);font:600 14px var(--sans);padding:11px 20px;border-radius:10px 10px 0 0;cursor:pointer}
+  .tab[aria-selected="true"]{background:var(--panel);color:var(--text);border-color:var(--line)}
+  .tab .live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ef4444;margin-right:7px;animation:pulse 1.4s infinite;vertical-align:middle}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+  /* shared controls */
+  .controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--shell) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 0}
+  .controls-inner{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .search{position:relative;flex:1 1 240px;min-width:200px}
+  .search input{width:100%;height:42px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0 14px 0 40px;font-size:15px}
+  .search input::placeholder{color:var(--muted-2)}
+  .search input:focus{outline:none;border-color:var(--gold-line);box-shadow:0 0 0 3px var(--gold-soft)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;stroke:var(--muted-2);fill:none;stroke-width:2}
+  select.ctl{height:42px;border-radius:11px;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:0 12px;font-size:14px;color-scheme:dark}
+  select.ctl:focus{outline:none;border-color:var(--gold-line)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:999px;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+  .chip[aria-pressed="true"]{background:var(--gold);color:#04120f;border-color:var(--gold);font-weight:700}
+  .theme-btn{margin-left:auto;height:42px;width:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:11px;cursor:pointer}
+  .theme-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+
+  main{padding:22px 0 70px}
+  .fmt-row{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 16px}
+  .fmt{display:flex;align-items:baseline;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+  .fmt b{color:var(--text)} .fmt .tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+  .disc-head{display:flex;align-items:center;gap:14px;margin:28px 0 14px}
+  .disc-head:first-child{margin-top:4px}
+  .disc-head h2{margin:0;font-size:15px;font-weight:750;display:flex;align-items:center;gap:10px}
+  .disc-head h2::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--gold);transform:rotate(45deg)}
+  .disc-head .ln{flex:1;height:1px;background:var(--line)}
+  .disc-head .ct{font-family:var(--mono);font-size:11px;color:var(--muted-2)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .card-h{padding:13px 15px 11px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,var(--gold-soft),transparent)}
+  .card-h .t{font-size:14px;font-weight:700;line-height:1.25}
+  .card-h .m{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{font-family:var(--mono);font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted-2);font-weight:600;padding:8px 10px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  thead th.l{text-align:left}
+  td{padding:8px 10px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);text-align:right;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td.pl{text-align:center;width:34px} td.who{text-align:left;width:100%;white-space:normal;font-weight:550}
+  td.d{color:var(--muted);width:52px} td.tot{font-weight:750;width:56px}
+  td.tot .days{font-family:var(--mono);font-size:10px;font-weight:400;color:var(--muted-2);margin-left:6px}
+  td.num{text-align:right} .archer-link{background:none;border:none;color:var(--text);font:inherit;font-weight:600;cursor:pointer;padding:0;text-align:left;border-bottom:1px dotted var(--muted-2)}
+  .archer-link:hover{color:var(--gold);border-color:var(--gold)}
+  .medal{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:11px;font-weight:800;color:#171207}
+  tr.p1 .medal{background:var(--m1)}tr.p2 .medal{background:var(--m2)}tr.p3 .medal{background:var(--m3)}
+  tr.p1 td.tot,tr.p1 .score-total{color:var(--gold)}
+  .so{display:inline-block;margin-left:5px;font-family:var(--mono);font-size:8.5px;font-weight:700;color:var(--gold);border:1px solid var(--gold-line);border-radius:4px;padding:1px 3px;vertical-align:1px}
+  td.tot .wd{font-family:var(--mono);font-size:10px;color:var(--muted-2)}
+  mark{background:var(--gold-soft);color:var(--text);border-radius:3px;padding:0 2px}
+  .rank-rest{color:var(--muted);font-weight:700}.score-total{font-weight:750}
+  .state{padding:44px 20px;text-align:center;color:var(--muted)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+  .live-status{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted);margin:2px 0 14px}
+  .live-status .dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:pulse 1.4s infinite}
+  .hint{font-size:12px;margin:0 0 10px}
+  .overlay{position:fixed;inset:0;background:rgba(4,10,8,.72);display:grid;place-items:center;padding:16px;z-index:50}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;max-height:86vh;overflow:auto;padding:22px;position:relative}
+  .modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer}
+  .modal h2{margin:6px 0 2px;font-size:22px}
+  .sc{width:100%;border-collapse:collapse;font-size:13px;margin-top:14px}
+  .sc th,.sc td{padding:6px 8px;border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent);text-align:center}
+  .sc th{font-family:var(--mono);font-size:9.5px;text-transform:uppercase;color:var(--muted-2)}
+  .sc td.end{color:var(--muted);font-family:var(--mono)}
+  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted-2);font-size:12.5px}
+  footer a{color:var(--gold);text-decoration:none}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+  :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <p class="eyebrow"><span class="rule"></span>Indoor Archery · Kentucky</p>
+    <h1 class="title">2026 <span class="yr">Bluegrass Open</span></h1>
+    <p class="sub">Official two-day combined results, plus live scoring while an event is underway.</p>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tab-results" role="tab" aria-selected="true" aria-controls="view-results">Results</button>
+      <button class="tab" id="tab-live" role="tab" aria-selected="false" aria-controls="view-live"><span class="live-dot"></span>Live Scoring</button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== RESULTS ===================== -->
+<section id="view-results">
+  <div class="controls">
+    <div class="wrap controls-inner">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="r-q" type="search" placeholder="Search any archer by name…" aria-label="Search archers"></label>
+      <div class="chips" id="r-chips" role="group" aria-label="Filter by discipline"></div>
+      <button class="theme-btn" id="theme" title="Toggle light / dark" aria-label="Toggle theme"><svg id="theme-ic" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="fmt-row">
+      <div class="fmt"><span class="tag">Sat</span><span><b>12 ends × 5 arrows</b></span></div>
+      <div class="fmt"><span class="tag">Sun</span><span><b>10 rounds × 3 arrows</b></span></div>
+      <div class="fmt"><span class="tag">Rank</span><span><b>Sat + Sun</b> total</span></div>
+      <div class="fmt"><span class="tag">Source</span><span>official final results</span></div>
+    </div>
+    <div id="r-app"></div>
+  </main>
+</section>
+
+<!-- ===================== LIVE ===================== -->
+<section id="view-live" class="hide">
+  <div class="controls">
+    <div class="wrap controls-inner">
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="l-q" type="search" placeholder="Search archer…" aria-label="Search archer"></label>
+      <select class="ctl" id="l-div" aria-label="Choose a division" style="display:none"></select>
+    </div>
+  </div>
+  <main class="wrap">
+    <div class="live-status"><span class="dot"></span><span id="l-status">Loading…</span></div>
+    <div id="l-app"><div class="state">Loading live scores…</div></div>
+  </main>
+</section>
+
+<footer><div class="wrap">Results: official <a href="https://bluegrassopenarchery.com/final-results" target="_blank" rel="noopener">Bluegrass Open final results</a>. Live scoring powered by Eyes On Score.</div></footer>
+
+<script>
+/* ---------- shared: theme + tabs ---------- */
+const root=document.documentElement;
+const sun='M12 3v2M12 19v2M5 5l1.5 1.5M17.5 17.5 19 19M3 12h2M19 12h2M5 19l1.5-1.5M17.5 6.5 19 5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',moon='M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z';
+function icon(){const d=(root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))==='dark';document.getElementById('theme-ic').setAttribute('d',d?moon:sun)}
+document.getElementById('theme').onclick=()=>{const c=root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');root.setAttribute('data-theme',c==='dark'?'light':'dark');icon()};icon();
+let liveStarted=false;
+function showTab(which){
+  const r=which==='results';
+  document.getElementById('tab-results').setAttribute('aria-selected',r);
+  document.getElementById('tab-live').setAttribute('aria-selected',!r);
+  document.getElementById('view-results').classList.toggle('hide',!r);
+  document.getElementById('view-live').classList.toggle('hide',r);
+  if(!r && !liveStarted){liveStarted=true;Live.start();}
+}
+document.getElementById('tab-results').onclick=()=>showTab('results');
+document.getElementById('tab-live').onclick=()=>showTab('live');
+</script>
+
+<script>
+/* ============================ RESULTS APP ============================ */
+(function(){
+const DATA = {"event":"2026 Bluegrass Open","dates":"2026","source":"Official Final Scores (bluegrassopenarchery.com)","day1_label":"Sat","day2_label":"Sun","categories":[{"name":"Freestyle Trophy Cub under 12yrs Male","discipline":"Freestyle","archers":[{"place":1,"name":"Aleksander Steinwald","day1":303,"day2":264,"total":567,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Cub under 12yrs Female","discipline":"Freestyle","archers":[{"place":1,"name":"Gretchen Steinwald","day1":194,"day2":160,"total":354,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Barebow Recurve Trophy Cub under 12yrs Male","discipline":"Barebow Recurve","archers":[{"place":1,"name":"Greyson Hack","day1":264,"day2":219,"total":483,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Cub under 12yrs Male","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Jonathan Ross","day1":318,"day2":274,"total":592,"wd":false,"shootoff":true,"tiebreak":null},{"place":2,"name":"Jase Vogel","day1":306,"day2":286,"total":592,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Wyatt Austill","day1":239,"day2":203,"total":442,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Cub under 12yrs Female","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Scarlett Earley","day1":220,"day2":206,"total":426,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Barebow Recurve Trophy Youth 12-14yrs Female","discipline":"Barebow Recurve","archers":[{"place":1,"name":"Ori Baker","day1":261,"day2":234,"total":495,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Youth 12-14yrs Male","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Braylon Morris","day1":323,"day2":296,"total":619,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"David Earley","day1":286,"day2":242,"total":528,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Youth 12-14yrs Female","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Tate Gastineau","day1":259,"day2":262,"total":521,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Youth 12-14yrs Female","discipline":"Freestyle","archers":[{"place":1,"name":"Mattingly Walker","day1":332,"day2":295,"total":627,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Heidi Steinwald","day1":324,"day2":287,"total":611,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Amelia Wagner","day1":301,"day2":272,"total":573,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Youth 12-14yrs Male","discipline":"Freestyle","archers":[{"place":1,"name":"Colton Ross","day1":348,"day2":304,"total":652,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Barebow Recurve Trophy Young Adult 15-17yrs Female","discipline":"Barebow Recurve","archers":[{"place":1,"name":"Aubrey Zirkelbach","day1":184,"day2":181,"total":365,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Young Adult 15-17yrs Female","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Georgia Fletcher","day1":325,"day2":286,"total":611,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Leah Becker","day1":304,"day2":277,"total":581,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Young Adult 15-17yrs Male","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Will Jenkins","day1":329,"day2":299,"total":628,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Peyton Rose","day1":293,"day2":242,"total":535,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Young Adult 15-17yrs Male","discipline":"Freestyle","archers":[{"place":1,"name":"Will Piltz","day1":348,"day2":308,"total":656,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Ethan Ross","day1":345,"day2":304,"total":649,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Myles Barnett","day1":337,"day2":300,"total":637,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Lane Butts","day1":249,"day2":213,"total":462,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Young Adult 15-17yrs Female","discipline":"Freestyle","archers":[{"place":1,"name":"Emory Orr","day1":341,"day2":305,"total":646,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Chelsea Kurns","day1":322,"day2":287,"total":609,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Senior 50+ Male","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Chip Ross","day1":341,"day2":319,"total":660,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Earl Lawrence","day1":327,"day2":280,"total":607,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Senior 50+ Male","discipline":"Freestyle","archers":[{"place":1,"name":"Rob Garfield","day1":349,"day2":311,"total":660,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Jim Kesinger","day1":346,"day2":299,"total":645,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Jeff Hudgens","day1":329,"day2":300,"total":629,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"John Baum","day1":330,"day2":294,"total":624,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Gary Cain","day1":324,"day2":288,"total":612,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Donnie Madden","day1":309,"day2":290,"total":599,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Senior 50+ Female","discipline":"Freestyle","archers":[{"place":1,"name":"Katina Cain","day1":337,"day2":298,"total":635,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Christine Smuczerowicz","day1":323,"day2":287,"total":610,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Julia Stover","day1":317,"day2":0,"total":317,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Championship Senior 50+ Female","discipline":"Freestyle","archers":[{"place":1,"name":"Linda Parsley","day1":334,"day2":300,"total":634,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Jeannie Stalnaker","day1":326,"day2":296,"total":622,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Championship Senior 50+ Male","discipline":"Freestyle","archers":[{"place":1,"name":"Perry Harpring","day1":358,"day2":314,"total":672,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Gerald Kendall","day1":356,"day2":310,"total":666,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Gregory Fletcher","day1":353,"day2":311,"total":664,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Shane Mattingly","day1":349,"day2":307,"total":656,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Richard Teasley","day1":347,"day2":304,"total":651,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Jason Maschino","day1":339,"day2":277,"total":616,"wd":false,"shootoff":false,"tiebreak":null},{"place":7,"name":"Richard Callaway","day1":314,"day2":285,"total":599,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Professional Senior 50+ Male","discipline":"Freestyle","archers":[{"place":1,"name":"Ray Young","day1":347,"day2":314,"total":661,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Traditional Trophy Silver Senior 60+ Male","discipline":"Traditional","archers":[{"place":1,"name":"Alex Stalnaker","day1":171,"day2":170,"total":341,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Silver Senior 60+ Male","discipline":"Freestyle","archers":[{"place":1,"name":"Dwayne Ackerman","day1":350,"day2":309,"total":659,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Jeff Cumberworth","day1":345,"day2":312,"total":657,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Rick Koertge","day1":351,"day2":305,"total":656,"wd":false,"shootoff":true,"tiebreak":null},{"place":4,"name":"Billy Austill","day1":348,"day2":308,"total":656,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Bernie Punzalan","day1":343,"day2":298,"total":641,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Timmy Thomas","day1":337,"day2":295,"total":632,"wd":false,"shootoff":false,"tiebreak":null},{"place":7,"name":"Paul Hollis","day1":322,"day2":272,"total":594,"wd":false,"shootoff":false,"tiebreak":null},{"place":8,"name":"Gerald Clutter","day1":308,"day2":278,"total":586,"wd":false,"shootoff":false,"tiebreak":null},{"place":9,"name":"Steve Stover","day1":355,"day2":0,"total":355,"wd":false,"shootoff":false,"tiebreak":null},{"place":10,"name":"Patrick Westerfield","day1":284,"day2":18,"total":302,"wd":false,"shootoff":false,"tiebreak":null},{"place":11,"name":"Steven Spivey","day1":301,"day2":0,"total":301,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Championship Silver Senior 60+ Male","discipline":"Freestyle","archers":[{"place":1,"name":"David Keith","day1":355,"day2":303,"total":658,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Limited Recurve Trophy Silver Senior 60+ Male","discipline":"Freestyle Limited Recurve","archers":[{"place":1,"name":"James Shackelford","day1":282,"day2":248,"total":530,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Master Senior 70+ Male","discipline":"Freestyle","archers":[{"place":1,"name":"Tony Montgomery","day1":347,"day2":309,"total":656,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Tom Rhodes","day1":339,"day2":298,"total":637,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Gary Raymer","day1":325,"day2":298,"total":623,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Chester Cain","day1":306,"day2":265,"total":571,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Traditional Trophy Master Senior 70+ Male","discipline":"Traditional","archers":[{"place":1,"name":"Stanley F Kubiak","day1":154,"day2":143,"total":297,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Barebow Recurve Trophy Adult Female","discipline":"Barebow Recurve","archers":[{"place":1,"name":"Ava Jones","day1":320,"day2":283,"total":603,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Barebow Recurve Trophy Adult Male","discipline":"Barebow Recurve","archers":[{"place":1,"name":"Jeff Ogilvie","day1":275,"day2":264,"total":539,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Dustin Baker","day1":262,"day2":249,"total":511,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Traditional Trophy Adult Male","discipline":"Traditional","archers":[{"place":1,"name":"Michael Davenport","day1":269,"day2":252,"total":521,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Randy Brand","day1":246,"day2":210,"total":456,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Bill Lawless","day1":144,"day2":118,"total":262,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"William Hammac","day1":265,"day2":null,"total":"w/d","wd":true,"shootoff":false,"tiebreak":null}]},{"name":"Traditional Trophy Adult Female","discipline":"Traditional","archers":[{"place":1,"name":"Susan Brand","day1":163,"day2":113,"total":276,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Limited Recurve Trophy Adult Male","discipline":"Freestyle Limited Recurve","archers":[{"place":1,"name":"Ashton Probus","day1":294,"day2":258,"total":552,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Adult Male","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Nathan Hunt","day1":341,"day2":303,"total":644,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Jaron Weaver","day1":334,"day2":295,"total":629,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Jaxon Hale","day1":335,"day2":287,"total":622,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Eric Morris","day1":319,"day2":298,"total":617,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Adam Bastek","day1":333,"day2":275,"total":608,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"David Gunst","day1":295,"day2":283,"total":578,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Trophy Adult Female","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Jessica Kleine","day1":339,"day2":301,"total":640,"wd":false,"shootoff":true,"tiebreak":null},{"place":2,"name":"Mallory Settles","day1":336,"day2":304,"total":640,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Catie Hunt","day1":315,"day2":280,"total":595,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Championship Adult Male","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"LaWayne Yoder","day1":353,"day2":316,"total":669,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Jayden Gerberding","day1":349,"day2":305,"total":654,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Jeremy Jones","day1":347,"day2":302,"total":649,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Bowhunter Freestyle Championship Adult Female","discipline":"Bowhunter Freestyle","archers":[{"place":1,"name":"Jeannie Hite","day1":354,"day2":309,"total":663,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Tracy Bastek","day1":347,"day2":309,"total":656,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Piper Colantone","day1":328,"day2":298,"total":626,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Adult Female","discipline":"Freestyle","archers":[{"place":1,"name":"Heather Morris","day1":336,"day2":276,"total":612,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Melinda Hull","day1":320,"day2":288,"total":608,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Brooke Mcwherter","day1":297,"day2":273,"total":570,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Trophy Adult Male","discipline":"Freestyle","archers":[{"place":1,"name":"Kade Weidenbenner","day1":357,"day2":318,"total":675,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"James Bastek","day1":352,"day2":317,"total":669,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Brandon Purce","day1":355,"day2":312,"total":667,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Blayne Hunt","day1":355,"day2":311,"total":666,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Chris Reed","day1":350,"day2":312,"total":662,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Dakota Roof","day1":354,"day2":307,"total":661,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Kevin Shaw","day1":350,"day2":311,"total":661,"wd":false,"shootoff":false,"tiebreak":null},{"place":8,"name":"Brad Kleine","day1":347,"day2":312,"total":659,"wd":false,"shootoff":false,"tiebreak":null},{"place":9,"name":"Drake Barnett","day1":345,"day2":312,"total":657,"wd":false,"shootoff":false,"tiebreak":null},{"place":10,"name":"Ethan Cumberworth","day1":343,"day2":304,"total":647,"wd":false,"shootoff":false,"tiebreak":null},{"place":11,"name":"Reed Rounder","day1":330,"day2":304,"total":634,"wd":false,"shootoff":false,"tiebreak":null},{"place":12,"name":"Joshua james","day1":333,"day2":297,"total":630,"wd":false,"shootoff":false,"tiebreak":null},{"place":13,"name":"Cade Maschino","day1":334,"day2":293,"total":627,"wd":false,"shootoff":false,"tiebreak":null},{"place":14,"name":"Clay Thompson","day1":317,"day2":300,"total":617,"wd":false,"shootoff":false,"tiebreak":null},{"place":15,"name":"Jonathan Wagner","day1":289,"day2":286,"total":575,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Championship Adult Female","discipline":"Freestyle","archers":[{"place":1,"name":"Lara Huff","day1":335,"day2":299,"total":634,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Championship Adult Male","discipline":"Freestyle","archers":[{"place":1,"name":"Corban Hardy","day1":359,"day2":323,"total":682,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Kameron Henley","day1":357,"day2":322,"total":679,"wd":false,"shootoff":true,"tiebreak":null},{"place":3,"name":"Clint Moore","day1":357,"day2":322,"total":679,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Matt Bray","day1":359,"day2":319,"total":678,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Zach Wilhite","day1":357,"day2":317,"total":674,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Alan Piltz","day1":353,"day2":321,"total":674,"wd":false,"shootoff":false,"tiebreak":null},{"place":7,"name":"Tucker Boudro","day1":355,"day2":317,"total":672,"wd":false,"shootoff":false,"tiebreak":null},{"place":8,"name":"Nathan Austill","day1":355,"day2":313,"total":668,"wd":false,"shootoff":false,"tiebreak":null},{"place":9,"name":"Grayson Thomas","day1":353,"day2":313,"total":666,"wd":false,"shootoff":false,"tiebreak":null},{"place":10,"name":"Isaac Burnett","day1":353,"day2":312,"total":665,"wd":false,"shootoff":false,"tiebreak":null},{"place":10,"name":"Josh Orr","day1":350,"day2":315,"total":665,"wd":false,"shootoff":false,"tiebreak":null},{"place":10,"name":"Joshua Isenhoff","day1":350,"day2":315,"total":665,"wd":false,"shootoff":false,"tiebreak":null},{"place":13,"name":"Kent Henley JR","day1":354,"day2":310,"total":664,"wd":false,"shootoff":false,"tiebreak":null},{"place":14,"name":"Brandon Hardy","day1":349,"day2":312,"total":661,"wd":false,"shootoff":false,"tiebreak":null},{"place":15,"name":"Andy Knifley","day1":339,"day2":317,"total":656,"wd":false,"shootoff":false,"tiebreak":null},{"place":16,"name":"Bo Cole","day1":339,"day2":308,"total":647,"wd":false,"shootoff":false,"tiebreak":null},{"place":17,"name":"Ken Parsley","day1":65,"day2":0,"total":65,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Professional Adult Female","discipline":"Freestyle","archers":[{"place":1,"name":"Gracen Fletcher","day1":357,"day2":322,"total":679,"wd":false,"shootoff":true,"tiebreak":null},{"place":2,"name":"Parker Biggs","day1":357,"day2":322,"total":679,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Jamilee Moore","day1":356,"day2":319,"total":675,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Maddie Ziegler","day1":354,"day2":318,"total":672,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Sadie Hoffman","day1":349,"day2":314,"total":663,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Sarah Martin","day1":346,"day2":308,"total":654,"wd":false,"shootoff":false,"tiebreak":null}]},{"name":"Freestyle Professional Adult Male","discipline":"Freestyle","archers":[{"place":1,"name":"Dillon Thompson","day1":360,"day2":327,"total":687,"wd":false,"shootoff":false,"tiebreak":null},{"place":2,"name":"Jeremiah Foster","day1":359,"day2":326,"total":685,"wd":false,"shootoff":false,"tiebreak":null},{"place":3,"name":"Brady Hempen","day1":359,"day2":324,"total":683,"wd":false,"shootoff":false,"tiebreak":null},{"place":4,"name":"Braden Reed","day1":359,"day2":323,"total":682,"wd":false,"shootoff":false,"tiebreak":null},{"place":5,"name":"Jacob Weber","day1":358,"day2":318,"total":676,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Michael Huff","day1":353,"day2":318,"total":671,"wd":false,"shootoff":false,"tiebreak":null},{"place":6,"name":"Adam Gibson","day1":356,"day2":315,"total":671,"wd":false,"shootoff":false,"tiebreak":null},{"place":8,"name":"Jonathan VanCise","day1":350,"day2":0,"total":350,"wd":false,"shootoff":false,"tiebreak":null}]}],"archer_count":140};
+const app=document.getElementById('r-app'),chips=document.getElementById('r-chips'),qi=document.getElementById('r-q');
+const D1=DATA.day1_label||'Day 1',D2=DATA.day2_label||'Day 2';
+const ORDER=['Freestyle','Freestyle Limited Recurve','Bowhunter Freestyle','Barebow Recurve','Traditional'];
+const discs=[...new Set(DATA.categories.map(c=>c.discipline))].sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+let active='All',q='';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function mk(l,v){const b=document.createElement('button');b.className='chip';b.textContent=l;b.setAttribute('aria-pressed',v===active);b.onclick=()=>{active=v;q='';qi.value='';render()};return b}
+chips.append(mk('All','All'));discs.forEach(d=>chips.append(mk(d,d)));
+function sync(){[...chips.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===active))}
+const medal=p=>p<=3?'<span class="medal">'+p+'</span>':p;
+const dc=v=>v==null?'<span style="color:var(--muted-2)">—</span>':v;
+const so=a=>a.shootoff?'<span class="so" title="Won a shoot-off">SO</span>':'';
+const totc=a=>a.wd?'<span class="wd">w/d</span>':a.total+so(a);
+function hi(n){if(!q)return esc(n);const i=n.toLowerCase().indexOf(q);if(i<0)return esc(n);return esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+q.length))+'</mark>'+esc(n.slice(i+q.length))}
+function row(a){const cls=['p1','p2','p3'][a.place-1]||'';return '<tr class="'+cls+'"><td class="pl">'+medal(a.place)+'</td><td class="who">'+hi(a.name)+'</td><td class="d tnum">'+dc(a.day1)+'</td><td class="d tnum">'+dc(a.day2)+'</td><td class="tot tnum">'+totc(a)+'</td></tr>'}
+function card(c){const rows=c.archers.length?c.archers.map(row).join(''):'<tr><td colspan="5" class="state">No entries</td></tr>';return '<section class="card"><div class="card-h"><div class="t">'+esc(c.name)+'</div><div class="m">'+esc(c.discipline)+' · '+c.archers.length+' '+(c.archers.length===1?'archer':'archers')+'</div></div><div style="overflow-x:auto"><table><thead><tr><th style="text-align:center">#</th><th class="l">Archer</th><th>'+D1+'</th><th>'+D2+'</th><th>Total</th></tr></thead><tbody>'+rows+'</tbody></table></div></section>'}
+function render(){sync();
+  if(q){const hits=[];for(const c of DATA.categories)for(const a of c.archers)if(a.name.toLowerCase().includes(q))hits.push({a,c});
+    hits.sort((x,y)=>(typeof y.a.total==='number'?y.a.total:-1)-(typeof x.a.total==='number'?x.a.total:-1));
+    if(!hits.length){app.innerHTML='<div class="state">No archer matches “'+esc(q)+'”.</div>';return}
+    app.innerHTML='<p class="hint muted mono"><span style="color:var(--gold)">'+hits.length+'</span> matching “'+esc(q)+'”</p><section class="card"><div style="overflow-x:auto"><table><thead><tr><th style="text-align:center">Place</th><th class="l">Archer · Category</th><th>'+D1+'</th><th>'+D2+'</th><th>Total</th></tr></thead><tbody>'+
+      hits.map(({a,c})=>{const cls=['p1','p2','p3'][a.place-1]||'';return '<tr class="'+cls+'"><td class="pl">'+medal(a.place)+'</td><td class="who">'+hi(a.name)+'<div class="mono" style="font-size:10px;color:var(--muted-2);margin-top:2px">'+esc(c.name)+'</div></td><td class="d tnum">'+dc(a.day1)+'</td><td class="d tnum">'+dc(a.day2)+'</td><td class="tot tnum">'+totc(a)+'</td></tr>'}).join('')+
+      '</tbody></table></div></section>';return}
+  const parts=[];const ds=active==='All'?discs:[active];
+  for(const d of ds){const cats=DATA.categories.filter(c=>c.discipline===d&&c.archers.length);if(!cats.length)continue;
+    const n=cats.reduce((s,c)=>s+c.archers.length,0);
+    parts.push('<div class="disc-head"><h2>'+esc(d)+'</h2><span class="ln"></span><span class="ct">'+cats.length+' categories · '+n+' archers</span></div><div class="grid">'+cats.map(card).join('')+'</div>')}
+  app.innerHTML=parts.join('')}
+qi.addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render()});
+render();
+})();
+</script>
+
+<script>
+/* ============================ LIVE APP ============================ */
+const Live=(function(){
+const P=new URLSearchParams(location.search);
+const CONFIG={api:P.get('api')||'https://api.eyesonscore.com/api',
+  token:'Bearer 08a42685c4d02c948fd16848e38e194bab23d2ba90d390e14b772122f631c3b0b18f8cc3170040fa',
+  id:P.get('id')||'aE5JNUhiSDNST1JLMEtEdkZLa2ozUT09', name:'2026 Bluegrass Open', pollMs:20000};
+const app=document.getElementById('l-app'),statusEl=document.getElementById('l-status'),sel=document.getElementById('l-div'),qi=document.getElementById('l-q');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const toInt=v=>{const n=Number(v);return Number.isFinite(n)?Math.trunc(n):0};
+let DATA=null,activeName='',q='',timer=null;
+async function post(path){const r=await fetch(CONFIG.api+'/'+path,{method:'POST',headers:{Authorization:CONFIG.token,'Content-Type':'application/json'}});const j=await r.json();if(j.status_code!==200)throw new Error(j.message||('EOS '+r.status));return j.data}
+async function postForm(path,body){const r=await fetch(CONFIG.api+'/'+path,{method:'POST',headers:{Authorization:CONFIG.token,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(body).toString()});const j=await r.json();if(j.status_code!==200)throw new Error(j.message||('EOS '+r.status));return j.data}
+function rowsOf(s,g){const i=s&&s[g];if(i==null)return[];return Object.values(i).filter(v=>v&&typeof v==='object'&&'name'in v)}
+async function fetchLive(id){const q=await post('tournament_score_list?is_private=false&id='+encodeURIComponent(id)+'&for_fav=true');const s=q.sortingResult||{};
+  return{updatedAt:Date.now(),divisions:Object.keys(s).map(g=>({name:g,qualification:rowsOf(s,g).map(r=>({rank:toInt(r.rank),name:String(r.name||'').trim(),avg:String(r.avg_count??r.arr_avg??''),score:toInt(r.total_score),shooterId:String(r.shooter_id??'')}))})).filter(d=>d.qualification.length)}}
+function arrowsOf(e){return Object.keys(e).filter(k=>/^arrow\d+$/.test(k)).sort((a,b)=>Number(a.slice(5))-Number(b.slice(5))).map(k=>toInt(e[k]&&e[k].score))}
+async function fetchEnds(id,sid){const d=await postForm('shooter_details_by_score',{shooter_id:sid,tournament_id:id});const ends=[];for(const slot of(d.slot_list||[]))for(const rd of(slot.round_score_list||[]))Object.keys(rd).filter(k=>/^end\d+$/.test(k)).sort((a,b)=>Number(a.slice(3))-Number(b.slice(3))).forEach(k=>{const e=rd[k];if(e&&typeof e==='object')ends.push({arrows:arrowsOf(e),score:toInt(e.per_end_total??e.end_total),running:toInt(e.end_total??e.per_end_total)})});return{name:String(d.shooter_name||'').trim(),total:toInt(d.total_score),avg:String(d.avg_count||''),target:String(d.target_name_position||''),ends}}
+function hi(n){if(!q)return esc(n);const i=n.toLowerCase().indexOf(q);if(i<0)return esc(n);return esc(n.slice(0,i))+'<mark>'+esc(n.slice(i,i+q.length))+'</mark>'+esc(n.slice(i+q.length))}
+async function load(){try{DATA=await fetchLive(CONFIG.id);statusEl.textContent='updated '+new Date(DATA.updatedAt).toLocaleTimeString([],{hour:'numeric',minute:'2-digit',second:'2-digit'});render()}
+  catch(e){statusEl.textContent='';if(!DATA)app.innerHTML='<div class="state"><b>No event is live right now.</b><br><span class="muted">This board lights up with real-time scores when a Bluegrass event is underway.</span></div>'}}
+function render(){if(!DATA||!DATA.divisions.length){app.innerHTML='<div class="state">No scores posted yet.</div>';return}
+  if(DATA.divisions.length>1){sel.style.display='';sel.innerHTML=DATA.divisions.map(d=>'<option'+(d.name===activeName?' selected':'')+'>'+esc(d.name)+'</option>').join('')}else sel.style.display='none';
+  const a=DATA.divisions.find(d=>d.name===activeName)||DATA.divisions[0];activeName=a.name;
+  const rows=[...a.qualification].sort((x,y)=>x.rank-y.rank).filter(r=>!q||r.name.toLowerCase().includes(q));
+  app.innerHTML='<p class="hint muted">Tap an archer to see their end-by-end scorecard.</p><div class="table-wrap"><table><thead><tr><th class="l">Rank</th><th class="l">Archer</th><th class="num">Arrow Avg</th><th class="num">Score</th></tr></thead><tbody>'+
+    (rows.length?rows.map(r=>{const b=(r.rank<=3&&r.rank>0)?'<span class="medal">'+r.rank+'</span>':'<span class="rank-rest">'+(r.rank||'—')+'</span>';const nm=r.shooterId?'<button class="archer-link" data-sid="'+esc(r.shooterId)+'" data-name="'+esc(r.name)+'">'+hi(r.name)+'</button>':hi(r.name);return '<tr class="'+(r.rank===1?'p1':'')+'"><td class="pl">'+b+'</td><td class="who">'+nm+'</td><td class="num mono">'+(esc(r.avg)||'—')+'</td><td class="num"><span class="score-total">'+r.score+'</span></td></tr>'}).join(''):'<tr><td colspan="4" class="state">No archers match.</td></tr>')+
+    '</tbody></table></div>'}
+async function openShooter(sid,name){const ov=document.createElement('div');ov.className='overlay';ov.innerHTML='<div class="modal"><button class="modal-close" aria-label="Close">×</button><span class="eyebrow" style="margin:0">Scorecard</span><h2>'+esc(name)+'</h2><p class="muted" id="scb">Loading scorecard…</p></div>';document.body.appendChild(ov);
+  const close=()=>ov.remove();ov.addEventListener('click',e=>{if(e.target===ov)close()});ov.querySelector('.modal-close').onclick=close;const k=e=>{if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}};document.addEventListener('keydown',k);
+  try{const d=await fetchEnds(CONFIG.id,sid);const mx=d.ends.reduce((m,e)=>Math.max(m,e.arrows.length),0);let h='<p class="muted mono" style="font-size:12px">'+(d.target?('Target '+esc(d.target)+' · '):'')+'Total '+d.total+' · Avg '+esc(d.avg)+'</p>';
+    if(!d.ends.length)h+='<p class="muted">No ends scored yet.</p>';else h+='<table class="sc"><thead><tr><th>End</th>'+Array.from({length:mx},(_,i)=>'<th>'+(i+1)+'</th>').join('')+'<th>Score</th><th>Total</th></tr></thead><tbody>'+d.ends.map((e,i)=>'<tr><td class="end">'+(i+1)+'</td>'+Array.from({length:mx},(_,j)=>'<td class="mono">'+(e.arrows[j]??'')+'</td>').join('')+'<td class="mono">'+e.score+'</td><td><span class="score-total">'+e.running+'</span></td></tr>').join('')+'</tbody></table>';
+    ov.querySelector('#scb').outerHTML='<div id="scb">'+h+'</div>'}catch(_){const b=ov.querySelector('#scb');if(b)b.textContent='Could not load this scorecard.'}}
+sel.addEventListener('change',e=>{activeName=e.target.value;render()});
+qi.addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();if(DATA)render()});
+app.addEventListener('click',e=>{const b=e.target.closest('.archer-link');if(b)openShooter(b.dataset.sid,b.dataset.name)});
+return {start(){load();timer=setInterval(load,CONFIG.pollMs)}};
+})();
+</script>
+</body>
+</html>
